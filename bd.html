@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday | Celebration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@300;500&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-pink: #ffafbd;
+            --gold: #c5a059;
+            --deep-rose: #d63384;
+            --glass: rgba(255, 255, 255, 0.92);
+        }
+
+        * { box-sizing: border-box; }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffdde1 100%);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* 1. Background Layers */
+        .flower-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .big-flower {
+            position: absolute;
+            font-size: clamp(200px, 40vw, 500px);
+            opacity: 0.12;
+            filter: blur(2px);
+            animation: sway 12s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(20px, 30px) rotate(15deg); }
+        }
+
+        /* 2. Sprinkles & Small Flowers */
+        .particle {
+            position: absolute;
+            top: -50px;
+            z-index: 5;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* 3. The Pop-Up Card Container */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            perspective: 1200px;
+        }
+
+        .card {
+            background: var(--glass);
+            width: 90%;
+            max-width: 480px;
+            padding: 40px;
+            border-radius: 60px 10px 60px 10px;
+            border: 3px solid #fff;
+            box-shadow: 0 30px 60px rgba(214, 51, 132, 0.15);
+            text-align: center;
+            z-index: 10;
+            
+            /* Pop-up Animation */
+            opacity: 0;
+            transform: scale(0.7) rotateX(20deg) translateY(100px);
+            animation: cardReveal 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        @keyframes cardReveal {
+            to { opacity: 1; transform: scale(1) rotateX(0) translateY(0); }
+        }
+
+        /* 4. Perfect-Fit Image Border */
+        .photo-frame {
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 30px;
+            position: relative;
+            padding: 12px; /* Space for the border */
+            background: linear-gradient(45deg, var(--gold), #f9e3ad, var(--gold));
+            border-radius: 50%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* This makes the image fit perfectly */
+            border-radius: 50%;
+            display: block;
+            border: 4px solid white;
+        }
+
+        .photo-frame::after {
+            content: '🌸';
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            font-size: 35px;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+        }
+
+        /* 5. Typography */
+        h1 {
+            font-family: 'Alex Brush', cursive;
+            font-size: 4rem;
+            color: var(--deep-rose);
+            margin: 0;
+            text-shadow: 2px 2px 0px rgba(255,255,255,0.5);
+        }
+
+        .wish-lines {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: #4a4a4a;
+            line-height: 1.6;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        .divider {
+            height: 1px;
+            width: 80px;
+            background: var(--gold);
+            margin: 15px auto;
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            color: var(--gold);
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="flower-bg">
+        <div class="big-flower" style="top: -10%; left: -10%;">🌺</div>
+        <div class="big-flower" style="bottom: -10%; right: -5%;">🌻</div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <div class="photo-frame">
+                <img src="bar.jpg" alt="Birthday Person">
+            </div>
+
+            <p class="tagline">Celebrating You</p>
+            <h1>Happy Birthday Barshaa!</h1>
+            
+            <div class="divider"></div>
+            
+            <div class="wish-lines">
+                "<b>May your year be as colorful as a garden in full bloom,<br> 
+                and every moment filled with the sweet fragrance of joy take care and stay happy </b>."            </div>
+
+            <div class="divider"></div>
+            
+            <p style="margin-top: 20px; font-size: 1.5rem;">🌷 ✨ 🍰</p>
+        </div>
+    </div>
+
+    <script>
+        function createSprinkles() {
+            const container = document.body;
+            const items = ['🌸', '✨', '💖', '•', '🌷', '🌼'];
+            
+            setInterval(() => {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                
+                // Random item selection
+                const isItem = Math.random() > 0.5;
+                p.innerText = items[Math.floor(Math.random() * items.length)];
+                
+                // Random styles
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.fontSize = Math.random() * 20 + 10 + 'px';
+                p.style.opacity = Math.random() * 0.8 + 0.2;
+                p.style.animationDuration = Math.random() * 3 + 4 + 's';
+                
+                // Color for the dot particles
+                if (p.innerText === '•') {
+                    p.style.color = ['#ff85a2', '#d4af37', '#ffffff'][Math.floor(Math.random() * 3)];
+                }
+
+                container.appendChild(p);
+
+                // Cleanup
+                setTimeout(() => p.remove(), 7000);
+            }, 200);
+        }
+
+        window.onload = createSprinkles;
+    </script>
+</body>
+</html>
